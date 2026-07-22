@@ -1,0 +1,28 @@
+# Reserved output directories
+/bin/*
+!/bin/.gitkeep
+!/sbin/.gitkeep
+
+# Runtime files and local caches
+/logs/
+/tmp/
+/.gocache/
+*.log
+
+# Frontend dependencies and generated output
+/web/node_modules/
+/web/dist/
+/web/.next/
+/web/coverage/
+
+# Editors and IDEs
+/.idea/
+/.vscode/
+*.swp
+*.swo
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
