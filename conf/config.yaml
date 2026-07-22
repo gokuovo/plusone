@@ -1,0 +1,88 @@
+# 应用基础信息。
+app:
+  # 应用名称，用于日志文件命名和服务标识。
+  name: plusone
+  # Gin 运行模式支持 debug、release 和 test。
+  mode: debug
+  # HTTP 服务监听端口，取值范围为 1-65535。
+  port: 8323
+
+# HTTP 服务器超时配置。
+server:
+  # 读取请求的超时时间，单位秒。
+  read_timeout_seconds: 15
+  # 写入响应的超时时间，单位秒。
+  write_timeout_seconds: 15
+  # HTTP Keep-Alive 空闲连接的超时时间，单位秒。
+  idle_timeout_seconds: 60
+
+# 应用日志配置。
+log:
+  # 日志文件保存目录；相对路径按配置文件所在项目目录解析。
+  dir: logs
+  # 最低日志级别，支持 debug、info、warn 和 error。
+  level: info
+  # 是否同时将日志输出到控制台。
+  console: true
+  # 是否在日志中记录源文件和行号。
+  add_source: true
+  # 保留最近 30 个自然日的日志；设置为 0 可关闭自动清理。
+  retention_days: 30
+
+# MySQL 连接及连接池配置；生产配置文件应限制访问权限，避免凭据泄露。
+mysql:
+  # MySQL 主机地址，支持域名、IPv4 或 IPv6。
+  host: 127.0.0.1
+  # MySQL 服务端口，取值范围为 1-65535。
+  port: 3306
+  # 连接的数据库名称。
+  database: plusone
+  # 数据库用户名。
+  username: root
+  # 数据库密码；生产环境请填写真实凭据并妥善保护配置文件。
+  password: 123456
+  # 建立数据库连接的超时时间，单位毫秒。
+  timeout: 1000
+  # MySQL 驱动参数，多个参数使用 & 分隔。
+  params: charset=utf8mb4&collation=utf8mb4_bin&parseTime=True&loc=Local
+  # 最大打开连接数；设置为 0 时保留 database/sql 的默认无限制值。
+  max_open_conns: 100
+  # 最大空闲连接数；设置为 0 时保留 database/sql 默认值。
+  max_idle_conns: 20
+  # 单个连接的最长复用时间，单位秒；设置为 0 表示不限制。
+  conn_max_lifetime_seconds: 3600
+  # 是否输出 GORM SQL 日志，生产环境建议关闭以避免泄露敏感参数。
+  log_sql: false
+
+# 可选 Redis 客户端配置。
+redis:
+  # 是否启用 Redis；关闭时不会创建客户端或校验其连接参数。
+  enabled: false
+  # Redis 主机地址，支持域名、IPv4 或 IPv6。
+  host: 127.0.0.1
+  # Redis 服务端口，取值范围为 1-65535。
+  port: 6379
+  # Redis 认证密码；无需认证时留空。
+  password: ""
+  # Redis 逻辑数据库编号，从 0 开始。
+  db: 0
+  # Redis 客户端连接池大小，启用 Redis 时必须大于 0。
+  pool_size: 10
+
+# 浏览器跨域访问配置。
+cors:
+  # 允许访问的 http/https 来源列表；留空表示关闭跨域，不支持路径或通配符。
+  allowed_origins:
+    - http://127.0.0.1:8323
+    - http://localhost:8323
+  # 是否允许跨域请求携带 Cookie、Authorization 等凭证。
+  allow_credentials: false
+
+# 后台定时任务配置。
+cron:
+  # 配置键与代码中注册的任务名称保持一致。
+  demo:
+    # 是否启用该任务；关闭时不会注册到调度器。
+    enabled: false
+    # 标准五段式 cron 表达式，此处表示每小时第 10 分钟执行。
+    expression: "10 * * * *"
