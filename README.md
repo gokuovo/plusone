@@ -35,6 +35,10 @@ PlusOne 是一个基于 Gin 和 GORM 的 Go Web 后端脚手架，提供配置�
 ├── conf/                    # YAML 配置文件
 ├── internal/
 │   ├── app/                 # 应用装配、生命周期、数据库与迁移
+│   │   ├── app.go           # 应用依赖装配、运行生命周期与资源释放
+│   │   ├── database.go      # MySQL、Redis 初始化、连通性检查与关闭
+│   │   ├── migrate.go       # 独立执行数据库结构迁移
+│   │   └── modules.go       # Model、Service、Handler 与 Router 依赖装配
 │   ├── common/
 │   │   ├── apperror/        # 业务错误及错误码
 │   │   ├── logger/          # 按日日志与保留期清理
