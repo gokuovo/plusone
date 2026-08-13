@@ -18,7 +18,7 @@ PlusOne 是一个基于 Gin 和 GORM 的 Go Web 后端脚手架，提供配置�
 
 | 组件 | 用途 |
 | --- | --- |
-| Go 1.23+ | 开发语言与运行环境 |
+| Go 1.25+ | 开发语言与运行环境 |
 | Gin | HTTP 路由与请求处理 |
 | GORM | ORM 与数据库迁移 |
 | MySQL Driver | MySQL 连接驱动 |
@@ -63,7 +63,7 @@ PlusOne 是一个基于 Gin 和 GORM 的 Go Web 后端脚手架，提供配置�
 
 ### 1. 准备环境
 
-- Go 1.23 或更高版本
+- Go 1.25 或更高版本
 - 一个可访问的 MySQL 实例
 - Redis（可选，默认关闭）
 
