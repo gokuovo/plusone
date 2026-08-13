@@ -1,5 +1,7 @@
 # PlusOne
 
+中文 | [English](README_EN.md)
+
 PlusOne 是一个基于 Gin 和 GORM 的 Go Web 后端脚手架，提供配置加载、数据库访问、统一响应、日志、定时任务及优雅退出等基础能力。当前仓库主要用于展示清晰的 Handler / Service / Model 分层，内置的 `demo` 模块是可替换的开发示例，并非完整业务产品。
 
 ## 功能特性
